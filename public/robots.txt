@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://yassarsaid27.vercel.app/sitemap.xml
+Sitemap: https://yassersaid.vercel.app/sitemap.xml
