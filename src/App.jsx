@@ -4,6 +4,7 @@
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Check, Code2, Github, Linkedin, Mail, Menu, X, Send, MessageCircle, GraduationCap, BookOpen, Heart, Sun, Moon } from "lucide-react";
 import "./index.css";
+import { Analytics } from "@vercel/analytics/react";
 
 const FORM_ENDPOINT = "https://formspree.io/f/mqpbpobq";
 import "./photo.css";
@@ -184,7 +185,7 @@ export default function App() {
 
       <section className="contact section-pad" id="contact">
         <div className="contact-inner"><p className="eyebrow small">{t.contact.eyebrow}</p><h2>{t.contact.title}<br /><em>{t.contact.titleEm}</em></h2><p>{t.contact.p}</p><a className="button button-primary" href="#contact-form"><Mail size={17} /> {t.contact.button}</a></div>
-        <div className="contact-details"><p>{t.contact.label}</p><a href="mailto:yassarsaid27@gmail.com">yassarsaid27@gmail.com <ArrowUpRight size={16} /></a><a className="whatsapp-button" href={`https://wa.me/2001114321601?text=${encodeURIComponent(t.contact.whatsappText)}`} target="_self"><MessageCircle size={17} /> {t.contact.whatsapp}</a><div className="socials"><a href="https://github.com/yassarsaid27" target="_self" aria-label={t.contact.githubAria}><Github size={18} /></a><a href="https://www.linkedin.com/in/yasser-said-6a616b387" target="_self" aria-label={t.contact.linkedinAria}><Linkedin size={18} /></a></div></div>
+        <div className="contact-details"><p>{t.contact.label}</p><a href="mailto:yassarsaid27@gmail.com">yassarsaid27@gmail.com <ArrowUpRight size={16} /></a><a className="whatsapp-button" href={`https://wa.me/2001114321601?text=${encodeURIComponent(t.contact.whatsappText)}`} target="_self"><MessageCircle size={17} /> {t.contact.whatsapp}</a><div className="socials"><a href="https://github.com/yassarsaid27" target="_self" aria-label={t.contact.githubAria}><Github size={18} /></a><a href="https://www.linkedin.com/in/yasser-said-7m" target="_self" aria-label={t.contact.linkedinAria}><Linkedin size={18} /></a></div></div>
       </section>
 
       <section className="contact-form-wrap section-pad" id="contact-form">
@@ -199,6 +200,7 @@ export default function App() {
         </form>
       </section>
 
+      <Analytics />
       <footer><span>{t.footer.copy}</span><span>{t.footer.built} <span className="lime">✦</span></span><span>{t.footer.place}</span></footer>
     </main>
   );
