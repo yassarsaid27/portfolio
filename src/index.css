@@ -88,3 +88,4 @@
 [data-theme="light"] .education,[data-theme="light"] .about,[data-theme="light"] .contact-form-wrap{border-color:var(--line)}
 .theme-toggle{display:inline-flex;align-items:center;justify-content:center;padding:7px 9px;margin-right:0}
 @media(max-width:800px){.theme-toggle{margin-right:8px}}
+[data-theme="light"] .code-card{display:none}
