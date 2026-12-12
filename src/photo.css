@@ -1,0 +1,91 @@
+.portrait-wrap{width:260px;height:345px;flex:none;position:relative;background:#252a28;overflow:hidden;border:1px solid #414743;transform:rotate(-3deg);box-shadow:14px 14px 0 #0a0c0c}
+.portrait-wrap img{width:100%;height:100%;object-fit:cover;object-position:center 35%;filter:saturate(.72) contrast(1.08)}
+.portrait-wrap:after{content:"";position:absolute;inset:0;background:linear-gradient(155deg,transparent 45%,#c8f1692b);pointer-events:none}
+.portrait-label{position:absolute;bottom:0;left:0;right:0;padding:11px 13px;background:#111315d9;color:#c8f169;font:10px "DM Mono";letter-spacing:.08em;z-index:1}
+.portrait-wrap:before{content:"FRONT-END / FREELANCE";position:absolute;top:14px;left:14px;color:#f1f0e9;font:10px "DM Mono";letter-spacing:.08em;z-index:1;writing-mode:vertical-rl;transform:rotate(180deg)}
+@media(max-width:800px){.portrait-wrap{width:220px;height:290px;margin:0 0 55px 12px}}
+.whatsapp-button{display:inline-flex!important;align-items:center;gap:9px;color:#c8f169!important;border:1px solid #4f5e3b;padding:11px 13px;margin-top:26px;font-size:12px}.whatsapp-button:hover{background:#c8f169;color:#111315!important}
+.contact-form-wrap{border-top:1px solid var(--line);padding-top:85px;padding-bottom:110px;display:grid;grid-template-columns:1fr 1.25fr;gap:13%}.form-heading h3{font-size:clamp(40px,5vw,63px);line-height:1.03;letter-spacing:-.07em;margin:18px 0 0}.form-heading em{font-family:Georgia,serif;color:var(--lime);font-weight:400}.contact-form{display:grid;grid-template-columns:1fr 1fr;gap:22px 18px}.contact-form label{font:10px "DM Mono";letter-spacing:.08em;text-transform:uppercase;color:#aeb2aa}.contact-form label:nth-child(3),.contact-form label:nth-child(4),.form-submit{grid-column:1/-1}.contact-form input,.contact-form select,.contact-form textarea{width:100%;margin-top:9px;background:#191c1e;border:1px solid #3a403d;padding:13px;color:#f1f0e9;font:13px Manrope;outline:none;resize:vertical}.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{border-color:var(--lime)}.contact-form select{appearance:none}.contact-form option{background:#191c1e}.form-submit{justify-self:start;margin-top:3px}
+@media(max-width:800px){.contact-form-wrap{display:block;padding-top:70px;padding-bottom:80px}.form-heading{margin-bottom:38px}.contact-form{display:block}.contact-form label{display:block;margin-bottom:20px}.form-submit{margin-top:4px}}
+@media(max-width:800px){.hero-art{right:0;width:100%;transform:none}.code-card{width:min(355px,calc(100vw - 76px));right:16px;transform:rotate(2deg)}}
+/* Formal portrait: preserve the full-body framing instead of cropping it. */
+.portrait-wrap{width:220px;height:440px;background:#f4f3ee;transform:rotate(-2deg);box-shadow:14px 14px 0 #0a0c0c}
+.portrait-wrap img{object-fit:contain;object-position:center bottom;filter:none}
+.portrait-wrap:after{background:linear-gradient(155deg,transparent 45%,#c8f1691c);}
+@media(max-width:800px){.portrait-wrap{width:180px;height:390px;margin:0 0 55px 12px}}
+/* Keep the supplied full-body portrait intact. */
+.portrait-wrap{width:220px;height:620px;background:#fff;transform:none;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.portrait-wrap img{display:block;width:100%;height:100%;object-fit:contain;object-position:center center}
+@media(max-width:800px){.portrait-wrap{width:175px;height:560px;margin:0 0 55px 12px}}
+.hero-portrait{position:absolute;right:48px;top:18px;width:260px;height:420px;z-index:3;background:#fff;border:1px solid #444a47;box-shadow:18px 20px 0 #0c0e0e;transform:rotate(3deg);overflow:hidden}
+.hero-portrait img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom}
+.hero-portrait span{position:absolute;bottom:0;left:0;right:0;padding:10px 12px;background:#111315e8;color:#c8f169;font:10px "DM Mono";letter-spacing:.08em}
+.hero-art .code-card{opacity:.18;transform:rotate(-5deg) scale(.78);right:-18px;top:98px}
+@media(max-width:800px){.hero-portrait{right:38px;top:8px;width:185px;height:330px}.hero-art .code-card{opacity:.12;right:-4px;top:68px;transform:rotate(-5deg) scale(.62)}}
+/* Hero portrait prioritizes the face; the full-body version remains in About. */
+.hero-portrait{background:#fff}
+.hero-portrait img{object-fit:cover;object-position:center 16%}
+@media(max-width:800px){.hero-portrait{height:300px}.hero-portrait img{object-position:center 15%}}
+/* About portrait: compact 4:5 frame, cropped to head & torso so it no longer dominates the section. */
+.about{align-items:center}
+.portrait-wrap{width:300px;height:375px;display:block;background:#fff}
+.portrait-wrap img{object-fit:cover;object-position:center 2%;transform:scale(1.08);transform-origin:center top}
+.portrait-wrap:before{color:#111315a6}
+@media(max-width:800px){.portrait-wrap{width:240px;height:300px;margin:0 0 50px 12px}}
+/* About portrait removed: the hero carries the only photo. */
+.about .about-content{max-width:760px}
+@media(min-width:801px){.about .about-content{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:9%;align-items:start}
+.about .about-content>.eyebrow{grid-column:1;grid-row:1}
+.about .about-content>h2{grid-column:1;grid-row:2 / span 3;margin-bottom:0}
+.about .about-content>p:not(.eyebrow){grid-column:2;margin-top:0}
+.about .about-content>p:nth-of-type(2){grid-row:2;padding-top:12px}
+.about .about-content>p:nth-of-type(3){grid-row:3}
+.about .about-content>.skills{grid-column:2;grid-row:4}}
+/* Hero portrait: white backdrop removed; cutout sits on the site's own panel tone with a lime glow. */
+.hero-portrait{width:300px;height:400px;top:30px;right:40px;transform:rotate(2deg);background:radial-gradient(120% 70% at 50% 18%,#c8f16926 0%,transparent 60%),linear-gradient(180deg,#1d2123 0%,#141618 100%);border:1px solid #3a403d}
+.hero-portrait:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:24px 24px;pointer-events:none}
+.hero-portrait img{position:relative;width:100%;height:auto;min-height:0;object-fit:initial;margin-top:18px;filter:contrast(1.04)}
+.hero-portrait span{z-index:2;background:linear-gradient(0deg,#111315 0%,#111315e6 100%);border-top:1px solid #303437}
+@media(max-width:800px){.hero-portrait{width:220px;height:295px;right:24px;top:8px}.hero-portrait img{margin-top:12px;object-position:initial}}
+@media(max-width:800px){.hero{min-height:0;padding-bottom:40px}.hero-art{position:relative;top:auto;right:auto;width:100%;height:330px;margin-top:44px;transform:none}.hero-portrait{right:auto;left:50%;top:0;transform:translateX(-50%) rotate(2deg)}}
+.education{border-bottom:1px solid var(--line);padding-top:112px;padding-bottom:120px}
+.education-heading{margin-bottom:50px}
+.education-timeline{max-width:850px;margin-left:auto;position:relative}
+.education-timeline:before{content:"";position:absolute;left:21px;top:24px;bottom:24px;width:1px;background:#4b5547}
+.education-item{position:relative;display:flex;gap:27px;padding:0 0 42px}
+.education-item:last-child{padding-bottom:0}
+.education-icon{width:43px;height:43px;flex:none;border:1px solid #617246;background:#202a1b;color:var(--lime);display:grid;place-items:center;z-index:1}
+.education-copy{padding-top:1px}
+.education-kicker{margin:0 0 11px;color:#9da69b;font:10px "DM Mono";letter-spacing:.11em;text-transform:uppercase}
+.education-copy h3{font-size:29px;letter-spacing:-.05em;margin:0 0 8px}
+.education-degree{color:#d0d3ca;font-size:15px;margin:0 0 17px}
+.education-meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:#aeb2aa;font:11px "DM Mono"}
+.education-meta span{border:1px solid var(--line);padding:8px 10px}
+.education-meta strong{color:var(--lime);font-weight:400;border:1px solid #4f5e3b;padding:8px 10px}
+.course-list{display:flex;gap:9px;flex-wrap:wrap}
+.course-list span{border:1px solid var(--line);padding:11px 13px;color:#cfd3ca;font:11px "DM Mono"}
+.course-list span:hover{border-color:var(--lime);color:var(--lime)}
+@media(max-width:800px){.education{padding-top:80px;padding-bottom:85px}.education-heading{margin-bottom:38px}.education-timeline{margin-left:0}.education-item{gap:18px}.education-copy h3{font-size:25px}.education-degree{font-size:14px;line-height:1.5}.education-meta{display:block}.education-meta span,.education-meta strong{display:inline-block;margin:0 6px 7px 0}.education-timeline:before{left:20px}}
+/* Real project cards: each visual opens the live site, with a code link under the tags. */
+a.project-visual{display:block;cursor:pointer;aspect-ratio:16/10;height:auto}
+.project-arrow{transition:transform .2s ease}
+.project-card:hover .project-arrow{transform:translate(3px,-3px)}
+.project-links{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px;padding-top:17px;border-top:1px solid #303437}
+.project-links a{display:inline-flex;align-items:center;gap:6px;font:10px "DM Mono";letter-spacing:.08em;text-transform:uppercase;color:#c8f169;border:1px solid #4f5e3b;padding:8px 10px}
+.project-links a:last-child{color:#a8ada3;border-color:#414744}
+.project-links a:hover{background:var(--lime);color:#111315;border-color:var(--lime)}
+/* Education timeline: draw the connector per item so it ends with the last entry. */
+.education-timeline:before{content:none}
+.education-item{position:relative}
+.education-item:not(:last-child):after{content:"";position:absolute;left:21px;top:21px;bottom:-21px;width:1px;background:#4b5547}
+/* Project cards show a real screenshot of the live site, cropped from the top of the page. */
+.project-visual img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .35s ease}
+.project-card:hover .project-visual img{transform:scale(1.02)}
+.project-visual:after{content:"";position:absolute;left:0;right:0;top:0;height:72px;background:linear-gradient(#0d0f10b8,#0d0f1000 72%);pointer-events:none}
+.project-number,.project-arrow{z-index:2}
+.project-number{text-shadow:0 1px 4px #0d0f10d9}
+.project-arrow{filter:drop-shadow(0 1px 3px #0d0f10d9)}
+/* Education grouped into three labelled blocks: education, training, volunteering. */
+.education-block + .education-block{margin-top:40px}
+.education-block-label{display:flex;align-items:center;gap:14px;margin:0 0 20px;color:var(--lime);font:10px "DM Mono";letter-spacing:.14em;text-transform:uppercase}
+.education-block-label:after{content:"";flex:1;height:1px;background:#2c3230}
