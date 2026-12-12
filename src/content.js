@@ -11,6 +11,7 @@ export const content = {
       logoWord: "FRONT-END",
       topAria: "Back to top",
       work: "work",
+      services: "Services",
       about: "about",
       education: "education",
       contact: "contact",
@@ -43,19 +44,38 @@ export const content = {
       {
         type: "React / Full-stack",
         description:
-          "An Arabic RTL storefront with product browsing, search, favourites, cart, accounts and real orders, backed by a REST API.",
+          "A complete store: the visitor browses, searches, saves what they like and checks out without getting lost, with a dashboard for the owner to follow orders and products.",
       },
       {
         type: "HTML / CSS / JavaScript",
         description:
-          "A finance dashboard with balance, income and spending KPIs, a category spending chart, and a searchable transaction table saved in the browser.",
+          "A dashboard that answers one question fast: where is my money going? Income and expenses on one screen, broken down in charts, in light and dark.",
       },
       {
         type: "HTML / CSS / JavaScript",
         description:
-          "A sneaker and apparel store built without a framework: live search, category filters, a slide-out cart and a layout that holds up on mobile.",
+          "A sneaker storefront: the visitor reaches the model and size they want in two steps and sees the cart and total before checking out.",
       },
     ],
+    services: {
+      eyebrow: "Services",
+      title: "What I can",
+      titleEm: "build for you.",
+      items: [
+        {
+          title: "Landing page",
+          body: "One page that explains your idea and moves the visitor to act. Right for a new product or a service that needs an introduction.",
+        },
+        {
+          title: "Online store",
+          body: "Product display, search, cart and product page, the base you can add payment to later.",
+        },
+        {
+          title: "Dashboard",
+          body: "One screen that gathers your numbers, sales, expenses or anything you track, in a form you can read in seconds.",
+        },
+      ],
+    },
     about: {
       eyebrow: "Why clients choose me",
       title: "Clear thinking.",
@@ -152,6 +172,7 @@ export const content = {
       logoWord: "الواجهات الأمامية",
       topAria: "العودة إلى الأعلى",
       work: "أعمالي",
+      services: "خدماتي",
       about: "عني",
       education: "التعليم",
       contact: "تواصل",
@@ -184,19 +205,38 @@ export const content = {
       {
         type: "React / Full-stack",
         description:
-          "متجر عربي كامل يعمل من اليمين إلى اليسار، مع تصفّح المنتجات والبحث والمفضلة والسلة والحسابات والطلبات الفعلية، مدعوم بواجهة REST API.",
+          "متجر كامل: يتصفح الزائر ويبحث ويحفظ ما أعجبه ويكمل الشراء دون أن يتوه، مع لوحة للمشرف يتابع منها الطلبات والمنتجات.",
       },
       {
         type: "HTML / CSS / JavaScript",
         description:
-          "لوحة تحكم مالية تعرض الرصيد والدخل والمصروفات، مع رسم بياني للمصروفات حسب الفئة، وجدول معاملات قابل للبحث محفوظ في المتصفح.",
+          "لوحة تجيب على سؤال واحد بسرعة: أين يذهب مالي؟ الإيرادات والمصروفات في شاشة واحدة، مقسّمة بالمخططات، بوضعين فاتح وغامق.",
       },
       {
         type: "HTML / CSS / JavaScript",
         description:
-          "متجر أحذية وملابس مبني دون إطار عمل: بحث فوري، وتصفية حسب الفئة، وسلة منسدلة، وتصميم متماسك على الهاتف.",
+          "واجهة متجر أحذية: يصل الزائر إلى الموديل والمقاس الذي يريده في خطوتين، ويرى السلة والإجمالي قبل إتمام الشراء.",
       },
     ],
+    services: {
+      eyebrow: "الخدمات",
+      title: "ما أستطيع",
+      titleEm: "بناءه لك.",
+      items: [
+        {
+          title: "صفحة هبوط",
+          body: "صفحة واحدة تشرح فكرتك وتدفع الزائر إلى الطلب. مناسبة لمنتج جديد أو خدمة تحتاج إلى تعريف.",
+        },
+        {
+          title: "متجر إلكتروني",
+          body: "عرض المنتجات، والبحث، والسلة، وصفحة المنتج، وهو الأساس الذي يمكنك إضافة الدفع إليه لاحقًا.",
+        },
+        {
+          title: "لوحة تحكم",
+          body: "شاشة واحدة تجمع أرقامك: المبيعات، أو المصروفات، أو أي شيء تتابعه، بشكل يُقرأ في ثانية.",
+        },
+      ],
+    },
     about: {
       eyebrow: "لماذا يختارني العملاء",
       title: "تفكير واضح.",

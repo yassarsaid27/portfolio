@@ -101,7 +101,7 @@ export default function App() {
       <nav className="nav">
         <button className="logo" onClick={() => scrollTo("top")} aria-label={t.nav.topAria}><span>YS</span><i> / </i><b>{t.nav.logoWord}</b></button>
         <div className={`nav-links ${menuOpen ? "open" : ""}`}>
-          {["work", "about", "education", "contact"].map((item) => <button key={item} onClick={() => scrollTo(item)}>{t.nav[item]}</button>)}
+          {["work", "services", "about", "education", "contact"].map((item) => <button key={item} onClick={() => scrollTo(item)}>{t.nav[item]}</button>)}
         </div>
         <button className="theme-toggle" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={theme === "dark" ? t.nav.themeToLight : t.nav.themeToDark}>{theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}</button>
         <button className="lang-toggle" onClick={() => setLang(lang === "en" ? "ar" : "en")} aria-label={t.nav.switchAria} lang={lang === "en" ? "ar" : "en"}>{t.nav.switchLabel}</button>
@@ -147,6 +147,15 @@ export default function App() {
           <div className="project-info"><div><p className="project-type">{t.projects[index].type}</p><h3>{project.title}</h3></div><p>{t.projects[index].description}</p><div className="tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
             <div className="project-links"><a href={project.live} target="_blank" rel="noreferrer">{t.work.live} <ArrowUpRight size={14} /></a><a href={project.repo} target="_blank" rel="noreferrer"><Github size={14} /> {t.work.code}</a></div>
           </div>
+        </article>)}</div>
+      </section>
+
+      <section className="services section-pad" id="services">
+        <div className="section-heading"><div><p className="eyebrow small">{t.services.eyebrow}</p><h2>{t.services.title}<br /><em>{t.services.titleEm}</em></h2></div></div>
+        <div className="services-grid">{t.services.items.map((item, index) => <article className="service-card" key={item.title}>
+          <span className="service-index">{String(index + 1).padStart(2, "0")}</span>
+          <h3>{item.title}</h3>
+          <p>{item.body}</p>
         </article>)}</div>
       </section>
 
