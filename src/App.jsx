@@ -4,6 +4,8 @@
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Check, Code2, Github, Linkedin, Mail, Menu, X, Send, MessageCircle, GraduationCap, BookOpen, Heart, Sun, Moon } from "lucide-react";
 import "./index.css";
+
+const FORM_ENDPOINT = "https://formspree.io/f/mqpbpobq";
 import "./photo.css";
 import portrait from "./assets/yasser-cutout.png";
 import novaShot from "./assets/project-nova.jpg";
@@ -47,7 +49,34 @@ export default function App() {
   const [lang, setLang] = useState(initialLang);
   const [theme, setTheme] = useState(initialTheme);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [formSent, setFormSent] = useState(false);
+  const [formState, setFormState] = useState("idle");
+
+  const submitForm = async (event) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    setFormState("sending");
+    try {
+      const response = await fetch(FORM_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: data.get("name"),
+          email: data.get("email"),
+          service: data.get("service"),
+          message: data.get("message"),
+        }),
+      });
+      if (response.ok) {
+        setFormState("sent");
+        form.reset();
+      } else {
+        setFormState("error");
+      }
+    } catch (error) {
+      setFormState("error");
+    }
+  };
   const t = content[lang];
   const scrollTo = (id) => { document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }); setMenuOpen(false); };
 
@@ -150,12 +179,13 @@ export default function App() {
 
       <section className="contact-form-wrap section-pad" id="contact-form">
         <div className="form-heading"><p className="eyebrow small">{t.form.eyebrow}</p><h3>{t.form.title}<br /><em>{t.form.titleEm}</em></h3></div>
-        <form className="contact-form" onSubmit={(event) => { event.preventDefault(); const data = new FormData(event.currentTarget); const subject = encodeURIComponent(`New project inquiry from ${data.get("name")}`); const body = encodeURIComponent(`Name: ${data.get("name")}\nEmail: ${data.get("email")}\nService: ${data.get("service")}\n\nProject details:\n${data.get("message")}`); window.location.href = `mailto:yassarsaid27@gmail.com?subject=${subject}&body=${body}`; setFormSent(true); }}>
+        <form className="contact-form" onSubmit={submitForm}>
           <label>{t.form.name}<input name="name" required type="text" placeholder={t.form.phName} /></label>
           <label>{t.form.email}<input name="email" required type="email" placeholder={t.form.phEmail} /></label>
           <label>{t.form.need}<select name="service" defaultValue=""><option value="" disabled>{t.form.choose}</option>{t.form.options.map((option) => <option key={option}>{option}</option>)}</select></label>
           <label>{t.form.message}<textarea name="message" required rows="4" placeholder={t.form.phMessage} /></label>
-          <button className="button button-primary form-submit" type="submit"><Send size={16} /> {formSent ? t.form.sent : t.form.submit}</button>
+          <button className="button button-primary form-submit" type="submit" disabled={formState === "sending"}><Send size={16} /> {formState === "sent" ? t.form.sent : formState === "sending" ? t.form.sending : t.form.submit}</button>
+          {formState === "error" ? <p className="form-error" role="alert">{t.form.error} <a href="mailto:yassarsaid27@gmail.com">yassarsaid27@gmail.com</a></p> : null}
         </form>
       </section>
 

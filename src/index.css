@@ -89,3 +89,8 @@
 .theme-toggle{display:inline-flex;align-items:center;justify-content:center;padding:7px 9px;margin-right:0}
 @media(max-width:800px){.theme-toggle{margin-right:8px}}
 [data-theme="light"] .code-card{display:none}
+
+.contact-form .form-error{margin:0;font-size:14px;line-height:1.6;color:#ff9b8a}
+.contact-form .form-error a{color:inherit;text-decoration:underline}
+.contact-form .form-submit[disabled]{opacity:.7;cursor:progress}
+[data-theme="light"] .contact-form .form-error{color:#a3231a}

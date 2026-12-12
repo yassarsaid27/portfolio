@@ -131,7 +131,9 @@ export const content = {
       choose: "Choose a service",
       options: ["React website", "Landing page", "Responsive redesign", "Something else"],
       submit: "Send project brief",
+      sending: "Sending…",
       sent: "Message received",
+      error: "Something went wrong and your message didn't send. Email me directly:",
     },
     footer: {
       copy: "© 2026 Yasser Said",
@@ -268,7 +270,9 @@ export const content = {
       choose: "اختر الخدمة",
       options: ["موقع React", "صفحة هبوط", "إعادة تصميم متجاوبة", "شيء آخر"],
       submit: "أرسل موجز المشروع",
+      sending: "جارٍ الإرسال…",
       sent: "تم استلام رسالتك",
+      error: "حدث خطأ ولم تُرسل رسالتك. راسلني مباشرة على:",
     },
     footer: {
       copy: "© 2026 ياسر سعيد",
