@@ -65,6 +65,7 @@ export default function App() {
           email: data.get("email"),
           service: data.get("service"),
           message: data.get("message"),
+          _subject: `New project inquiry from ${data.get("name")}`,
         }),
       });
       if (response.ok) {
