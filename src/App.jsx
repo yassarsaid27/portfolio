@@ -9,18 +9,16 @@ import { Analytics } from "@vercel/analytics/react";
 const FORM_ENDPOINT = "https://formspree.io/f/mqpbpobq";
 import "./photo.css";
 import portrait from "./assets/yasser-cutout.png";
-import novaShot from "./assets/project-nova.jpg";
 import fintrackShot from "./assets/project-fintrack.jpg";
 import urbankicksShot from "./assets/project-urbankicks.jpg";
 import { content } from "./content";
 
 const projects = [
-  { number: "01", title: "Nova Store", tags: ["React", "React Router", "Express", "REST API"], color: "coral", image: novaShot, live: "https://nova-store-fullstack.vercel.app", repo: "https://github.com/yassarsaid27/nova-store-fullstack" },
-  { number: "02", title: "FinTrack Pro", tags: ["HTML", "CSS", "JavaScript", "LocalStorage"], color: "violet", image: fintrackShot, live: "https://yassarsaid27.github.io/fintrack-dashboard/", repo: "https://github.com/yassarsaid27/fintrack-dashboard" },
-  { number: "03", title: "UrbanKicks", tags: ["HTML", "CSS", "JavaScript", "Responsive"], color: "blue", image: urbankicksShot, live: "https://yassarsaid27.github.io/urbankicks-store/", repo: "https://github.com/yassarsaid27/urbankicks-store" },
+  { number: "01", title: "FinTrack Pro", tags: ["HTML", "CSS", "JavaScript", "LocalStorage"], color: "violet", image: fintrackShot, live: "https://yassarsaid27.github.io/fintrack-dashboard/", repo: "https://github.com/yassarsaid27/fintrack-dashboard" },
+  { number: "02", title: "UrbanKicks", tags: ["HTML", "CSS", "JavaScript", "Responsive"], color: "blue", image: urbankicksShot, live: "https://yassarsaid27.github.io/urbankicks-store/", repo: "https://github.com/yassarsaid27/urbankicks-store" },
 ];
 
-const skills = ["HTML5", "CSS3", "JavaScript (ES6+)", "React", "React Router", "Vite", "Node.js & Express", "REST APIs", "Bootstrap 5", "Git & GitHub", "Responsive Design", "UI Implementation"];
+const skills = ["HTML5", "CSS3", "JavaScript (ES6+)", "React", "React Router", "Vite", "Bootstrap 5", "Git & GitHub", "Responsive Design", "UI Implementation"];
 
 const educationIcons = [GraduationCap, BookOpen, BookOpen, BookOpen, Heart];
 

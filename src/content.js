@@ -42,11 +42,6 @@ export const content = {
     },
     projects: [
       {
-        type: "React / Full-stack",
-        description:
-          "A complete store: the visitor browses, searches, saves what they like and checks out without getting lost, with a dashboard for the owner to follow orders and products.",
-      },
-      {
         type: "HTML / CSS / JavaScript",
         description:
           "A dashboard that answers one question fast: where is my money going? Income and expenses on one screen, broken down in charts, in light and dark.",
@@ -81,7 +76,7 @@ export const content = {
       title: "Clear thinking.",
       titleEm: "Clean execution.",
       p1: "I’m a Computer Science student at Beni Suef University and a Front-End Developer focused on building modern, responsive websites with React.",
-      p2: "I learn by shipping: the projects above are real sites you can open, from a full-stack store to a finance dashboard. Alongside my studies I work with student clubs and volunteer teams, where I handle PR, host events and keep schedules moving.",
+      p2: "I learn by shipping: the projects above are real sites you can open, from a finance dashboard to a sneaker storefront. Alongside my studies I work with student clubs and volunteer teams, where I handle PR, host events and keep schedules moving.",
     },
     education: {
       eyebrow: "Education & experience",
@@ -203,11 +198,6 @@ export const content = {
     },
     projects: [
       {
-        type: "React / Full-stack",
-        description:
-          "متجر كامل: يتصفح الزائر ويبحث ويحفظ ما أعجبه ويكمل الشراء دون أن يتوه، مع لوحة للمشرف يتابع منها الطلبات والمنتجات.",
-      },
-      {
         type: "HTML / CSS / JavaScript",
         description:
           "لوحة تجيب على سؤال واحد بسرعة: أين يذهب مالي؟ الإيرادات والمصروفات في شاشة واحدة، مقسّمة بالمخططات، بوضعين فاتح وغامق.",
@@ -242,7 +232,7 @@ export const content = {
       title: "تفكير واضح.",
       titleEm: "تنفيذ متقن.",
       p1: "طالب في كلية العلوم بجامعة بني سويف، ومطوّر واجهات أمامية يعمل على بناء مواقع حديثة ومتجاوبة باستخدام React.",
-      p2: "أتعلّم بالتنفيذ: المشاريع أعلاه مواقع حقيقية يمكنك فتحها، من متجر متكامل إلى لوحة تحكم مالية. وإلى جانب دراستي، أعمل مع أندية طلابية وفرق تطوعية، حيث أتولى العلاقات العامة وتنظيم الفعاليات ومتابعة الجداول.",
+      p2: "أتعلّم بالتنفيذ: المشاريع أعلاه مواقع حقيقية يمكنك فتحها، من لوحة تحكم مالية إلى واجهة متجر أحذية. وإلى جانب دراستي، أعمل مع أندية طلابية وفرق تطوعية، حيث أتولى العلاقات العامة وتنظيم الفعاليات ومتابعة الجداول.",
     },
     education: {
       eyebrow: "التعليم والخبرة",
