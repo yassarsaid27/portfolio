@@ -1,5 +1,12 @@
 // Every string on the page, in English and in Arabic.
 // The Arabic is formal Modern Standard Arabic, per Yasser's correction to the first draft.
+// Certificate images live in public/certificates/ and are served as-is, so swapping in a real
+// certificate is a file replacement, not a code change. An entry gets a "view certificate" button
+// only when the entry is completed (`ongoing` unset) AND it has a `certificate` block, and a block is
+// only added once the real image exists. An entry still running shows no button even if a certificate
+// turns up, and an entry still waiting for its image carries no block and shows no button.
+const certificateImage = (file) => `${import.meta.env.BASE_URL}certificates/${file}`;
+
 export const content = {
   en: {
     meta: {
@@ -92,6 +99,13 @@ export const content = {
         training: "Training & programs",
         volunteering: "Volunteering",
       },
+      certUi: {
+        button: "View certificate",
+        eyebrow: "Certificate",
+        close: "Close certificate",
+        openFull: "Open full size",
+        error: "The certificate image could not be loaded.",
+      },
       items: [
         {
           title: "Beni Suef University",
@@ -109,12 +123,17 @@ export const content = {
           degree:
             "React front-end track: weekly sessions, assignments and a Bootstrap project.",
           date: "Nov 2026 — Present",
+          ongoing: true,
         },
         {
           title: "ITIDA / Creativa",
           kicker: "Web development",
           degree: "Web Development Program, 35 hours.",
           date: "Nov 2026",
+          certificate: {
+            image: certificateImage("creativa.jpg"),
+            alt: "Certificate of achievement: Web Development Program, 35 hours, ITIDA / TIEC / Creativa",
+          },
         },
         {
           title: "Life Makers Clubs — Beni Suef University",
@@ -253,6 +272,13 @@ export const content = {
         training: "التدريب والبرامج",
         volunteering: "العمل التطوعي",
       },
+      certUi: {
+        button: "عرض الشهادة",
+        eyebrow: "الشهادة",
+        close: "إغلاق الشهادة",
+        openFull: "فتح بالحجم الكامل",
+        error: "تعذّر تحميل صورة الشهادة.",
+      },
       items: [
         {
           title: "Beni Suef University",
@@ -269,12 +295,17 @@ export const content = {
           kicker: "مسار الواجهات الأمامية",
           degree: "مسار الواجهات الأمامية بـ React: جلسات أسبوعية، ومهام، ومشروع تدريبي.",
           date: "نوفمبر 2026 — حتى الآن",
+          ongoing: true,
         },
         {
           title: "ITIDA / Creativa",
           kicker: "تطوير الويب",
           degree: "برنامج تطوير الويب، 35 ساعة",
           date: "نوفمبر 2026",
+          certificate: {
+            image: certificateImage("creativa.jpg"),
+            alt: "شهادة إتمام: برنامج تطوير الويب، 35 ساعة، ITIDA / TIEC / Creativa",
+          },
         },
         {
           title: "Life Makers Clubs — Beni Suef University",

@@ -1,10 +1,13 @@
 // Pinned subject: a portfolio for Yasser Said, React front-end developer.
 // Plan: a dark, editorial developer console with lime signal color, oversized headline, and project cards that feel like shipped products.
 // Bilingual: every string comes from src/content.js; the language switch swaps the whole page and flips the document to RTL for Arabic.
-import { useEffect, useState } from "react";
-import { ArrowUpRight, Check, Code2, Github, Linkedin, Mail, Menu, X, Send, MessageCircle, GraduationCap, BookOpen, Heart, Sun, Moon } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { createPortal } from "react-dom";
+import { ArrowUpRight, Award, Check, Code2, Github, Linkedin, Mail, Menu, X, Send, MessageCircle, GraduationCap, BookOpen, Heart, Sun, Moon } from "lucide-react";
 import "./index.css";
+import "./certificates.css";
 import { Analytics } from "@vercel/analytics/react";
+import CertificateDialog from "./CertificateDialog.jsx";
 
 const FORM_ENDPOINT = "https://formspree.io/f/mqpbpobq";
 import "./photo.css";
@@ -51,6 +54,8 @@ export default function App() {
   const [theme, setTheme] = useState(initialTheme);
   const [menuOpen, setMenuOpen] = useState(false);
   const [formState, setFormState] = useState("idle");
+  const [certificateIndex, setCertificateIndex] = useState(null);
+  const closeCertificate = useCallback(() => setCertificateIndex(null), []);
 
   const submitForm = async (event) => {
     event.preventDefault();
@@ -80,6 +85,7 @@ export default function App() {
     }
   };
   const t = content[lang];
+  const certificateItem = certificateIndex === null ? null : t.education.items[certificateIndex];
   const scrollTo = (id) => { document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }); setMenuOpen(false); };
 
   useEffect(() => {
@@ -173,9 +179,11 @@ export default function App() {
               {group.map((itemIndex) => {
                 const Icon = educationIcons[itemIndex];
                 const item = t.education.items[itemIndex];
-                return <div className="education-item" key={itemIndex}>
+                const hasCertificate = Boolean(item.certificate) && !item.ongoing;
+                const openCertificate = hasCertificate ? () => setCertificateIndex(itemIndex) : undefined;
+                return <div className={`education-item${hasCertificate ? " has-cert" : ""}`} key={itemIndex}>
                   <div className="education-icon"><Icon size={itemIndex === 0 ? 22 : 20} /></div>
-                  <div className="education-copy">{item.kicker && <p className="education-kicker">{item.kicker}</p>}<h3>{item.title}</h3><p className="education-degree">{item.degree}</p><div className="education-meta"><strong>{item.date}</strong></div></div>
+                  <div className="education-copy" onClick={openCertificate}>{item.kicker && <p className="education-kicker">{item.kicker}</p>}<h3>{item.title}</h3><p className="education-degree">{item.degree}</p><div className="education-meta"><strong>{item.date}</strong>{hasCertificate && <button type="button" className="cert-button" onClick={openCertificate} aria-haspopup="dialog" aria-label={`${t.education.certUi.button}: ${item.title}`}><Award size={13} /> {t.education.certUi.button}</button>}</div></div>
                 </div>;
               })}
             </div>
@@ -199,6 +207,8 @@ export default function App() {
           {formState === "error" ? <p className="form-error" role="alert">{t.form.error} <a href="mailto:yassarsaid27@gmail.com">yassarsaid27@gmail.com</a></p> : null}
         </form>
       </section>
+
+      {certificateItem ? createPortal(<CertificateDialog key={certificateIndex} certificate={certificateItem.certificate} title={certificateItem.title} date={certificateItem.date} labels={t.education.certUi} onClose={closeCertificate} />, document.body) : null}
 
       <Analytics />
       <footer><span>{t.footer.copy}</span><span>{t.footer.built} <span className="lime">✦</span></span><span>{t.footer.place}</span></footer>
