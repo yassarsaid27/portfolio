@@ -42,9 +42,9 @@ export const content = {
     },
     projects: [
       {
-        type: "React / Full-stack",
+        type: "React / Front-end",
         description:
-          "A complete store: the visitor browses, searches, saves what they like and checks out without getting lost, with a dashboard for the owner to follow orders and products.",
+          "A storefront built entirely in React: browse, search, filter, save favourites and check out, with the cart kept in the browser. No backend.",
       },
       {
         type: "HTML / CSS / JavaScript",
@@ -81,7 +81,7 @@ export const content = {
       title: "Clear thinking.",
       titleEm: "Clean execution.",
       p1: "I’m a Computer Science student at Beni Suef University and a Front-End Developer focused on building modern, responsive websites with React.",
-      p2: "I learn by shipping: the projects above are real sites you can open, from a full-stack store to a finance dashboard. Alongside my studies I work with student clubs and volunteer teams, where I handle PR, host events and keep schedules moving.",
+      p2: "I learn by shipping: the projects above are real sites you can open, from a storefront to a finance dashboard. Alongside my studies I work with student clubs and volunteer teams, where I handle PR, host events and keep schedules moving.",
     },
     education: {
       eyebrow: "Education & experience",
@@ -203,9 +203,9 @@ export const content = {
     },
     projects: [
       {
-        type: "React / Full-stack",
+        type: "React / Front-end",
         description:
-          "متجر كامل: يتصفح الزائر ويبحث ويحفظ ما أعجبه ويكمل الشراء دون أن يتوه، مع لوحة للمشرف يتابع منها الطلبات والمنتجات.",
+          "متجر مبني بالكامل بـ React: يتصفح الزائر ويبحث ويصفّي ويحفظ المفضلة ويكمل الشراء، مع سلة محفوظة في المتصفح. بلا خادم.",
       },
       {
         type: "HTML / CSS / JavaScript",
@@ -242,7 +242,7 @@ export const content = {
       title: "تفكير واضح.",
       titleEm: "تنفيذ متقن.",
       p1: "طالب في كلية العلوم بجامعة بني سويف، ومطوّر واجهات أمامية يعمل على بناء مواقع حديثة ومتجاوبة باستخدام React.",
-      p2: "أتعلّم بالتنفيذ: المشاريع أعلاه مواقع حقيقية يمكنك فتحها، من متجر متكامل إلى لوحة تحكم مالية. وإلى جانب دراستي، أعمل مع أندية طلابية وفرق تطوعية، حيث أتولى العلاقات العامة وتنظيم الفعاليات ومتابعة الجداول.",
+      p2: "أتعلّم بالتنفيذ: المشاريع أعلاه مواقع حقيقية يمكنك فتحها، من واجهة متجر إلى لوحة تحكم مالية. وإلى جانب دراستي، أعمل مع أندية طلابية وفرق تطوعية، حيث أتولى العلاقات العامة وتنظيم الفعاليات ومتابعة الجداول.",
     },
     education: {
       eyebrow: "التعليم والخبرة",
