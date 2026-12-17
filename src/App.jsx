@@ -20,7 +20,7 @@ const projects = [
   { number: "03", title: "UrbanKicks", tags: ["HTML", "CSS", "JavaScript", "Responsive"], color: "blue", image: urbankicksShot, live: "https://yassarsaid27.github.io/urbankicks-store/", repo: "https://github.com/yassarsaid27/urbankicks-store" },
 ];
 
-const skills = ["HTML5", "CSS3", "JavaScript (ES6+)", "React", "React Router", "Vite", "Node.js & Express", "REST APIs", "Bootstrap 5", "Git & GitHub", "Responsive Design", "UI Implementation"];
+const skills = ["HTML5", "CSS3", "JavaScript (ES6+)", "React", "React Router", "Vite", "LocalStorage", "React Context", "Bootstrap 5", "Git & GitHub", "Responsive Design", "UI Implementation"];
 
 const educationIcons = [GraduationCap, BookOpen, BookOpen, BookOpen, Heart];
 
