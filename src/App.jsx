@@ -39,6 +39,8 @@ function initialTheme() {
 
 function initialLang() {
   try {
+    // The prerendered pages are / (English) and /ar/ (Arabic), so the path is the first answer.
+    if (window.location.pathname.replace(/index\.html$/, "").startsWith(`${import.meta.env.BASE_URL}ar/`)) return "ar";
     const fromUrl = new URLSearchParams(window.location.search).get("lang");
     if (fromUrl === "ar" || fromUrl === "en") return fromUrl;
     const stored = window.localStorage.getItem("ys-lang");
@@ -46,11 +48,12 @@ function initialLang() {
   } catch (error) {
     // storage or URL parsing unavailable: fall through to the browser language
   }
+  if (typeof navigator === "undefined") return "en";
   return (navigator.language || "").toLowerCase().startsWith("ar") ? "ar" : "en";
 }
 
-export default function App() {
-  const [lang, setLang] = useState(initialLang);
+export default function App({ forcedLang }) {
+  const [lang, setLang] = useState(() => forcedLang || initialLang());
   const [theme, setTheme] = useState(initialTheme);
   const [menuOpen, setMenuOpen] = useState(false);
   const [formState, setFormState] = useState("idle");
@@ -98,8 +101,12 @@ export default function App() {
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     document.title = t.meta.title;
     try { window.localStorage.setItem("ys-lang", lang); } catch (error) { /* private mode: the choice just does not persist */ }
+    // Keep the address in step with the language the page is showing: /ar/ or /.
     const url = new URL(window.location.href);
-    if (lang === "ar") url.searchParams.set("lang", "ar"); else url.searchParams.delete("lang");
+    url.searchParams.delete("lang");
+    const base = import.meta.env.BASE_URL;
+    const canonical = lang === "ar" ? `${base}ar/` : base;
+    if (window.location.pathname !== canonical) url.pathname = canonical;
     window.history.replaceState(null, "", url);
   }, [lang, t.meta.title]);
 

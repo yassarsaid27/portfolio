@@ -20,6 +20,8 @@ jobs:
           node-version: 20
       - run: npm install
       - run: npm run build
+        env:
+          SITE_BASE: /portfolio/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
