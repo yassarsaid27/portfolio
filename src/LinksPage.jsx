@@ -6,6 +6,8 @@ import { Analytics } from "@vercel/analytics/react";
 import "./index.css";
 import "./links.css";
 import { accounts, linksCopy } from "./links-data.js";
+// The same file the portfolio hero serves, imported rather than copied, so both pages show one photo.
+import portrait from "./assets/yasser-cutout.png";
 
 const SITE = "https://yassersaid.vercel.app";
 
@@ -38,6 +40,7 @@ export default function LinksPage({ lang = "en" }) {
       </header>
 
       <section className="links-hero">
+        <span className="links-photo"><img src={portrait} alt={t.photoAlt} /></span>
         <p className="links-eyebrow"><span className="pulse" /> {t.eyebrow}</p>
         <h1>{t.name}</h1>
         <p className="links-alias">{t.alias}</p>
