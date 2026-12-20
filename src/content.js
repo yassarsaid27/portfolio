@@ -10,9 +10,9 @@ const certificateImage = (file) => `${import.meta.env.BASE_URL}certificates/${fi
 export const content = {
   en: {
     meta: {
-      title: "Yasser Said — Frontend Developer",
+      title: "Yasser Said — Frontend Developer in Beni Suef, Egypt",
       description:
-        "Frontend developer in Beni Suef, Egypt. I build fast, responsive interfaces with React and JavaScript.",
+        "Yasser Said is a frontend developer in Beni Suef, Egypt. He builds fast, responsive interfaces with React and JavaScript.",
     },
     nav: {
       logoWord: "FRONT-END",
@@ -31,6 +31,7 @@ export const content = {
     },
     hero: {
       available: "Available for freelance projects",
+      name: "Yasser Said",
       title: "Websites that",
       titleEm: "move business forward.",
       sub: "I’m Yasser Said, a React front-end developer helping businesses and individuals launch modern, responsive websites that look credible and convert attention into action.",
@@ -87,7 +88,7 @@ export const content = {
       eyebrow: "Why clients choose me",
       title: "Clear thinking.",
       titleEm: "Clean execution.",
-      p1: "I’m a Computer Science student at Beni Suef University and a Front-End Developer focused on building modern, responsive websites with React.",
+      p1: "I’m Yasser Said, a Computer Science student at Beni Suef University and a Front-End Developer focused on building modern, responsive websites with React.",
       p2: "I learn by shipping: the projects above are real sites you can open, from a storefront to a finance dashboard. Alongside my studies I work with student clubs and volunteer teams, where I handle PR, host events and keep schedules moving.",
     },
     education: {
@@ -175,7 +176,7 @@ export const content = {
       error: "Something went wrong and your message didn't send. Email me directly:",
     },
     footer: {
-      copy: "© 2026 Yasser Said",
+      copy: "© 2026 Yasser Said · ياسر سعيد",
       built: "Built with React",
       place: "Beni Suef, Egypt",
     },
@@ -183,9 +184,9 @@ export const content = {
 
   ar: {
     meta: {
-      title: "ياسر سعيد — مطوّر واجهات أمامية",
+      title: "ياسر سعيد — مطوّر واجهات أمامية في بني سويف، مصر",
       description:
-        "مطوّر واجهات أمامية في بني سويف، مصر. أبني واجهات سريعة ومتجاوبة باستخدام React وJavaScript.",
+        "ياسر سعيد مطوّر واجهات أمامية في بني سويف، مصر. يبني واجهات سريعة ومتجاوبة باستخدام React وJavaScript.",
     },
     nav: {
       logoWord: "الواجهات الأمامية",
@@ -204,6 +205,7 @@ export const content = {
     },
     hero: {
       available: "متاح لمشاريع العمل الحر",
+      name: "ياسر سعيد",
       title: "مواقع تدفع أعمالك",
       titleEm: "إلى الأمام.",
       sub: "أنا ياسر سعيد، مطوّر واجهات أمامية متخصص في React. أساعد الشركات والأفراد على إطلاق مواقع حديثة ومتجاوبة تمنح الثقة وتحوّل الانتباه إلى إجراء.",
@@ -260,7 +262,7 @@ export const content = {
       eyebrow: "لماذا يختارني العملاء",
       title: "تفكير واضح.",
       titleEm: "تنفيذ متقن.",
-      p1: "طالب في كلية العلوم بجامعة بني سويف، ومطوّر واجهات أمامية يعمل على بناء مواقع حديثة ومتجاوبة باستخدام React.",
+      p1: "أنا ياسر سعيد، طالب في كلية العلوم بجامعة بني سويف، ومطوّر واجهات أمامية يعمل على بناء مواقع حديثة ومتجاوبة باستخدام React.",
       p2: "أتعلّم بالتنفيذ: المشاريع أعلاه مواقع حقيقية يمكنك فتحها، من واجهة متجر إلى لوحة تحكم مالية. وإلى جانب دراستي، أعمل مع أندية طلابية وفرق تطوعية، حيث أتولى العلاقات العامة وتنظيم الفعاليات ومتابعة الجداول.",
     },
     education: {
@@ -346,7 +348,7 @@ export const content = {
       error: "حدث خطأ ولم تُرسل رسالتك. راسلني مباشرة على:",
     },
     footer: {
-      copy: "© 2026 ياسر سعيد",
+      copy: "© 2026 ياسر سعيد · Yasser Said",
       built: "مبني بـ React",
       place: "بني سويف، مصر",
     },

@@ -126,7 +126,7 @@ export default function App({ forcedLang }) {
       <section className="hero section-pad" id="top">
         <div className="hero-copy">
           <div className="eyebrow"><span className="pulse" /> {t.hero.available} <span className="eyebrow-line" /></div>
-          <h1>{t.hero.title}<br /><em>{t.hero.titleEm}</em></h1>
+          <h1><span className="hero-name">{t.hero.name}</span>{t.hero.title}<br /><em>{t.hero.titleEm}</em></h1>
           <p className="hero-sub">{t.hero.sub}</p>
           <div className="hero-actions">
             <button className="button button-primary" onClick={() => scrollTo("work")}>{t.hero.viewWork} <ArrowUpRight size={17} /></button>
