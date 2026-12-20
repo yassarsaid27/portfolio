@@ -24,10 +24,28 @@ export const accounts = [
     handle: "yasser-said-7m",
     url: "https://www.linkedin.com/in/yasser-said-7m",
   },
-  // Waiting on his handles: fill url and handle and the button appears, no layout change.
-  { id: "telegram", label: { en: "Telegram", ar: "Telegram" }, mark: "TG", handle: null, url: null },
-  { id: "facebook", label: { en: "Facebook", ar: "Facebook" }, mark: "FB", handle: null, url: null },
-  { id: "instagram", label: { en: "Instagram", ar: "Instagram" }, mark: "IG", handle: null, url: null },
+  {
+    id: "telegram",
+    label: { en: "Telegram", ar: "Telegram" },
+    mark: "TG",
+    handle: "yassersaid2007",
+    url: "https://t.me/yassersaid2007",
+  },
+  {
+    id: "facebook",
+    label: { en: "Facebook", ar: "Facebook" },
+    mark: "FB",
+    handle: "yassersaid2007",
+    url: "https://www.facebook.com/yassersaid2007",
+  },
+  {
+    id: "instagram",
+    label: { en: "Instagram", ar: "Instagram" },
+    mark: "IG",
+    handle: "yassersaid2007",
+    url: "https://www.instagram.com/yassersaid2007/",
+  },
+  // TikTok is still coming from him; leave it here with no url so it stays hidden until it arrives.
   { id: "tiktok", label: { en: "TikTok", ar: "TikTok" }, mark: "TT", handle: null, url: null },
   // Email is his call too: url "mailto:yassarsaid27@gmail.com" turns it on.
   { id: "email", label: { en: "Email", ar: "البريد الإلكتروني" }, mark: "@", handle: null, url: null },
