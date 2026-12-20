@@ -1,9 +1,9 @@
 // Pinned subject: a portfolio for Yasser Said, React front-end developer.
 // Plan: a dark, editorial developer console with lime signal color, oversized headline, and project cards that feel like shipped products.
 // Bilingual: every string comes from src/content.js; the language switch swaps the whole page and flips the document to RTL for Arabic.
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ArrowUpRight, Award, Check, Code2, Github, Linkedin, Mail, Menu, X, Send, MessageCircle, GraduationCap, BookOpen, Heart, Sun, Moon } from "lucide-react";
+import { ArrowUpRight, Award, Check, Code2, Github, Linkedin, Mail, Send, MessageCircle, GraduationCap, BookOpen, Heart, Sun, Moon } from "lucide-react";
 import "./index.css";
 import "./certificates.css";
 import { Analytics } from "@vercel/analytics/react";
@@ -56,6 +56,8 @@ export default function App({ forcedLang }) {
   const [lang, setLang] = useState(() => forcedLang || initialLang());
   const [theme, setTheme] = useState(initialTheme);
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef(null);
+  const menuPanelRef = useRef(null);
   const [formState, setFormState] = useState("idle");
   const [certificateIndex, setCertificateIndex] = useState(null);
   const closeCertificate = useCallback(() => setCertificateIndex(null), []);
@@ -91,6 +93,30 @@ export default function App({ forcedLang }) {
   const certificateItem = certificateIndex === null ? null : t.education.items[certificateIndex];
   const scrollTo = (id) => { document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }); setMenuOpen(false); };
 
+  // The header menu: Escape closes it, a click outside closes it, and focus lands on the first
+  // item when it opens so it can be used without a mouse.
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const onKey = (event) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    const onPointer = (event) => {
+      if (menuPanelRef.current?.contains(event.target)) return;
+      if (menuButtonRef.current?.contains(event.target)) return;
+      setMenuOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("mousedown", onPointer);
+    menuPanelRef.current?.querySelector("button, a")?.focus();
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("mousedown", onPointer);
+    };
+  }, [menuOpen]);
+
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     try { window.localStorage.setItem("ys-theme", theme); } catch (error) { /* private mode: the choice just does not persist */ }
@@ -114,15 +140,32 @@ export default function App({ forcedLang }) {
     <main className="site-shell">
       <nav className="nav">
         <button className="logo" onClick={() => scrollTo("top")} aria-label={t.nav.topAria}><span>YS</span><i> / </i><b>{t.nav.logoWord}</b></button>
-        <div className={`nav-links ${menuOpen ? "open" : ""}`}>
-          {["work", "services", "about", "education", "contact"].map((item) => <button key={item} onClick={() => scrollTo(item)}>{t.nav[item]}</button>)}
-          {/* His accounts page lives on its own address now, so this is a real link out, not a section. */}
-          <a href={ACCOUNTS_SITE} target="_blank" rel="noreferrer">{t.nav.accounts}</a>
-        </div>
-        <button className="theme-toggle" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={theme === "dark" ? t.nav.themeToLight : t.nav.themeToDark}>{theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}</button>
-        <button className="lang-toggle" onClick={() => setLang(lang === "en" ? "ar" : "en")} aria-label={t.nav.switchAria} lang={lang === "en" ? "ar" : "en"}>{t.nav.switchLabel}</button>
-        <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={t.nav.menuAria}>{menuOpen ? <X size={20} /> : <Menu size={20} />}</button>
-        <button className="nav-cta" onClick={() => scrollTo("contact")}>{t.nav.cta} <ArrowUpRight size={16} /></button>
+        <button
+          ref={menuButtonRef}
+          className={`menu-button ${menuOpen ? "is-open" : ""}`}
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label={t.nav.menuAria}
+          aria-expanded={menuOpen}
+          aria-controls="site-menu"
+        >
+          <span /><span /><span />
+        </button>
+        {menuOpen && (
+          <div className="menu-panel" id="site-menu" ref={menuPanelRef} aria-label={t.nav.menuLabel}>
+            <div className="menu-items">
+              {["work", "services", "about", "education", "contact"].map((item) => (
+                <button key={item} onClick={() => scrollTo(item)}>{t.nav[item]} <ArrowUpRight size={14} /></button>
+              ))}
+              {/* His accounts page lives on its own address now, so this is a real link out, not a section. */}
+              <a href={ACCOUNTS_SITE} target="_blank" rel="noreferrer">{t.nav.accounts} <ArrowUpRight size={14} /></a>
+            </div>
+            <div className="menu-foot">
+              <button className="theme-toggle" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={theme === "dark" ? t.nav.themeToLight : t.nav.themeToDark}>{theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}</button>
+              <button className="lang-toggle" onClick={() => setLang(lang === "en" ? "ar" : "en")} aria-label={t.nav.switchAria} lang={lang === "en" ? "ar" : "en"}>{t.nav.switchLabel}</button>
+            </div>
+            <button className="button button-primary menu-cta" onClick={() => scrollTo("contact")}>{t.nav.cta} <ArrowUpRight size={16} /></button>
+          </div>
+        )}
       </nav>
 
       <section className="hero section-pad" id="top">
