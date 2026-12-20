@@ -40,13 +40,18 @@ export default function LinksPage({ lang = "en" }) {
       <section className="links-hero">
         <p className="links-eyebrow"><span className="pulse" /> {t.eyebrow}</p>
         <h1>{t.name}</h1>
+        <p className="links-alias">{t.alias}</p>
         <p className="links-role">{t.role}</p>
       </section>
 
       <ul className="links-list">
         {shown.map((account) => (
           <li key={account.id}>
-            <a className="link-row" href={account.url} target="_blank" rel="noreferrer">
+            <a
+              className="link-row"
+              href={account.url}
+              {...(account.url.startsWith("tel:") ? {} : { target: "_blank", rel: "noreferrer" })}
+            >
               <span className="link-mark" aria-hidden="true">{account.mark}</span>
               <span className="link-body">
                 <span className="link-label">{account.label[lang]}</span>

@@ -25,6 +25,20 @@ export const accounts = [
     url: "https://www.linkedin.com/in/yasser-said-7m",
   },
   {
+    id: "call",
+    label: { en: "Call", ar: "اتصال" },
+    mark: "PH",
+    handle: "+20 111 432 1601",
+    url: "tel:+201114321601",
+  },
+  {
+    id: "whatsapp",
+    label: { en: "WhatsApp", ar: "واتساب" },
+    mark: "WA",
+    handle: "+20 111 432 1601",
+    url: "https://wa.me/201114321601",
+  },
+  {
     id: "telegram",
     label: { en: "Telegram", ar: "Telegram" },
     mark: "TG",
@@ -58,11 +72,12 @@ export const accounts = [
 
 export const linksCopy = {
   en: {
-    pageTitle: "Yasser Said — All my links",
-    description: "Every account of Yasser Said in one place: portfolio, GitHub and LinkedIn.",
+    pageTitle: "Yasser Said Shaker Ahmad — All my links",
+    description: "Every account of Yasser Said Shaker Ahmad in one place: portfolio, GitHub, LinkedIn, phone and WhatsApp.",
     brand: "LINKS",
     eyebrow: "All my links",
-    name: "Yasser Said",
+    name: "Yasser Said Shaker Ahmad",
+    alias: "Yasser Said · ياسر سعيد",
     role: "Frontend developer in Beni Suef, Egypt. React, JavaScript, and websites that move business forward.",
     backToSite: "Back to the portfolio",
     langLabel: "العربية",
@@ -70,11 +85,12 @@ export const linksCopy = {
     footerNote: "© 2026 Yasser Said",
   },
   ar: {
-    pageTitle: "ياسر سعيد — كل روابطي",
-    description: "كل حسابات ياسر سعيد في مكان واحد: ملف الأعمال، وGitHub، وLinkedIn.",
+    pageTitle: "ياسر سعيد شاكر أحمد — كل روابطي",
+    description: "كل حسابات ياسر سعيد شاكر أحمد في مكان واحد: ملف الأعمال، وGitHub، وLinkedIn، والهاتف، وواتساب.",
     brand: "الروابط",
     eyebrow: "كل روابطي",
-    name: "ياسر سعيد",
+    name: "ياسر سعيد شاكر أحمد",
+    alias: "ياسر سعيد · Yasser Said",
     role: "مطوّر واجهات أمامية في بني سويف، مصر. أبني بـ React وJavaScript مواقع تدفع الأعمال إلى الأمام.",
     backToSite: "الرجوع إلى ملف الأعمال",
     langLabel: "English",
