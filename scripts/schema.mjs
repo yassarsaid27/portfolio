@@ -17,7 +17,7 @@ const personNode = () => ({
   "@type": "Person",
   "@id": `${SITE}/#person`,
   name: "Yasser Said",
-  alternateName: ["ياسر سعيد", "Yasser Said Shaker Ahmad"],
+  alternateName: ["ياسر سعيد", "ياسر سعيد شاكر أحمد", "Yasser Said Shaker Ahmad"],
   givenName: "Yasser",
   familyName: "Said",
   url: `${SITE}/`,
