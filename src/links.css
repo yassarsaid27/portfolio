@@ -10,10 +10,12 @@
 
 .links-hero{padding:40px 0 26px}
 .links-photo{position:relative;width:112px;height:112px;border-radius:50%;overflow:hidden;border:1px solid var(--line);background:var(--panel);display:block;margin:0 0 22px}
-/* The portfolio photo is a full-length portrait (512x1817) and his eyes sit at y=172, so the window is
-   sized to 344 source pixels from the top: that puts the eye line exactly on the circle's centre and
-   leaves a little air above the hair. Percentages keep the same crop at every avatar size. */
-.links-photo img{position:absolute;top:0;left:50%;width:148.84%;height:auto;transform:translateX(-50%)}
+/* The portfolio photo is a full-length portrait (512x1817) and it is not centred on its own canvas:
+   his eyes sit at y=172 and the head's own centre is at x=213, not the canvas's 256. So the window is
+   sized to 344 source pixels from the top, which puts the eye line on the circle's centre, and the
+   image is pulled left by 41.6% of its own width, which puts x=213 on the circle's centre line.
+   Percentages keep the same crop at every avatar size. */
+.links-photo img{position:absolute;top:0;left:50%;width:148.84%;height:auto;transform:translateX(-41.6%)}
 .links-eyebrow{font-family:"DM Mono";font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px;margin:0}
 .links-hero h1{font-size:clamp(30px,8.6vw,46px);line-height:1.04;letter-spacing:-.045em;margin:16px 0 10px;font-weight:700}
 .links-alias{font-family:"DM Mono";font-size:12px;letter-spacing:.04em;color:var(--muted);margin:0 0 14px}
