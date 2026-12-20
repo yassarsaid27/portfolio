@@ -23,8 +23,6 @@ const projects = [
   { number: "03", title: "UrbanKicks", tags: ["HTML", "CSS", "JavaScript", "Responsive"], color: "blue", image: urbankicksShot, live: "https://yassarsaid27.github.io/urbankicks-store/", repo: "https://github.com/yassarsaid27/urbankicks-store" },
 ];
 
-const skills = ["HTML5", "CSS3", "JavaScript (ES6+)", "React", "React Router", "Vite", "LocalStorage", "React Context", "Bootstrap 5", "Git & GitHub", "Responsive Design", "UI Implementation"];
-
 const educationIcons = [GraduationCap, BookOpen, BookOpen, BookOpen, Heart];
 
 function initialTheme() {
@@ -135,15 +133,15 @@ export default function App({ forcedLang }) {
         </div>
         <div className="hero-art" aria-hidden="true">
           <div className="orbit orbit-one" /><div className="orbit orbit-two" />
-          <div className="hero-portrait"><img src={portrait} alt={t.hero.portraitAlt} /><span>YASSER / FRONT-END</span></div>
+          <div className="hero-portrait"><img src={portrait} alt={t.hero.portraitAlt} /><span>{t.code.label}</span></div>
           <div className="code-card">
-            <div className="code-top"><span className="dots"><i /><i /><i /></span><span>yasser.jsx</span><Code2 size={15} /></div>
+            <div className="code-top"><span className="dots"><i /><i /><i /></span><span>{t.code.file}</span><Code2 size={15} /></div>
             <div className="code-body">
               <p><span className="ln">01</span><b className="pink">const</b> <span className="green">developer</span> = {"{"}</p>
-              <p><span className="ln">02</span>&nbsp;&nbsp;name: <span className="yellow">"Yasser Said"</span>,</p>
-              <p><span className="ln">03</span>&nbsp;&nbsp;role: <span className="yellow">"Front-end Dev"</span>,</p>
+              <p><span className="ln">02</span>&nbsp;&nbsp;name: <span className="yellow">{t.code.name}</span>,</p>
+              <p><span className="ln">03</span>&nbsp;&nbsp;role: <span className="yellow">{t.code.role}</span>,</p>
               <p><span className="ln">04</span>&nbsp;&nbsp;stack: [<span className="yellow">"React"</span>, <span className="yellow">"CSS"</span>],</p>
-              <p><span className="ln">05</span>&nbsp;&nbsp;detail: <span className="yellow">"matters"</span>,</p>
+              <p><span className="ln">05</span>&nbsp;&nbsp;detail: <span className="yellow">{t.code.detail}</span>,</p>
               <p><span className="ln">06</span>{"}"}</p>
               <p><span className="ln">07</span><span className="cursor" /></p>
             </div>
@@ -174,7 +172,7 @@ export default function App({ forcedLang }) {
       </section>
 
       <section className="about section-pad" id="about">
-        <div className="about-content"><p className="eyebrow small">{t.about.eyebrow}</p><h2>{t.about.title}<br /><em>{t.about.titleEm}</em></h2><p>{t.about.p1}</p><p>{t.about.p2}</p><div className="skills">{skills.map(skill => <span key={skill}><Check size={14} /> {skill}</span>)}</div></div>
+        <div className="about-content"><p className="eyebrow small">{t.about.eyebrow}</p><h2>{t.about.title}<br /><em>{t.about.titleEm}</em></h2><p>{t.about.p1}</p><p>{t.about.p2}</p><div className="skills">{t.skills.map(skill => <span key={skill}><Check size={14} /> {skill}</span>)}</div></div>
       </section>
 
       <section className="education section-pad" id="education">

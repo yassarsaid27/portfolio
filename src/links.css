@@ -24,7 +24,15 @@
 .links-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
 .link-row{display:flex;align-items:center;gap:15px;min-height:68px;padding:13px 16px;background:var(--panel);border:1px solid var(--line);transition:border-color .15s ease,transform .15s ease}
 .link-row:hover,.link-row:focus-visible{border-color:var(--lime);transform:translateY(-2px);outline:none}
-.link-mark{width:38px;height:38px;flex:none;display:grid;place-items:center;border:1px solid #414744;color:var(--lime);font:12px "DM Mono";letter-spacing:.04em}
+/* One brand glyph per row, monochrome in the site's own accent, never the brand's colour. The squares,
+   the row heights and the gaps are the ones the two-letter marks used. Simple Icons glyphs fill their
+   box edge to edge; the Material handset and globe sit inside a padded box, so they are drawn a little
+   larger to land at the same optical weight. */
+.link-mark{width:38px;height:38px;flex:none;display:grid;place-items:center;border:1px solid #414744;color:var(--lime)}
+.link-mark svg{width:18px;height:18px;display:block}
+/* A solid disc or square carries more ink than an outline at the same box size. */
+.link-mark[data-icon="linkedin"] svg,.link-mark[data-icon="telegram"] svg,.link-mark[data-icon="facebook"] svg{width:17px;height:17px}
+.link-mark[data-icon="call"] svg,.link-mark[data-icon="globe"] svg,.link-mark[data-icon="email"] svg{width:21px;height:21px}
 .link-body{display:flex;flex-direction:column;gap:3px;min-width:0}
 .link-label{font-size:15px;font-weight:700;letter-spacing:-.01em}
 .link-handle{font:11px "DM Mono";color:#8d938e;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

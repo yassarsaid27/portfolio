@@ -24,7 +24,7 @@ export const content = {
       contact: "contact",
       cta: "Let’s talk",
       menuAria: "Toggle navigation",
-      switchLabel: "العربية",
+      switchLabel: "AR",
       switchAria: "Switch to Arabic",
       themeToLight: "Switch to light theme",
       themeToDark: "Switch to dark theme",
@@ -40,6 +40,15 @@ export const content = {
       portraitAlt: "Yasser Said",
     },
     ticker: ["REACT", "RESPONSIVE DESIGN", "CLEAN CODE", "GOOD EXPERIENCES"],
+    // The decorative code card in the hero. Syntax stays as syntax; only the strings inside change.
+    code: {
+      label: "YASSER / FRONT-END",
+      file: "yasser.jsx",
+      name: '"Yasser Said"',
+      role: '"Front-end Dev"',
+      detail: '"matters"',
+    },
+    skills: ["HTML5", "CSS3", "JavaScript (ES6+)", "React", "React Router", "Vite", "LocalStorage", "React Context", "Bootstrap 5", "Git & GitHub", "Responsive Design", "UI Implementation"],
     work: {
       eyebrow: "Selected work",
       title: "Work that earns",
@@ -176,7 +185,7 @@ export const content = {
       error: "Something went wrong and your message didn't send. Email me directly:",
     },
     footer: {
-      copy: "© 2026 Yasser Said · ياسر سعيد",
+      copy: "© 2026 Yasser Said",
       built: "Built with React",
       place: "Beni Suef, Egypt",
     },
@@ -186,7 +195,7 @@ export const content = {
     meta: {
       title: "ياسر سعيد — مطوّر واجهات أمامية في بني سويف، مصر",
       description:
-        "ياسر سعيد مطوّر واجهات أمامية في بني سويف، مصر. يبني واجهات سريعة ومتجاوبة باستخدام React وJavaScript.",
+        "ياسر سعيد مطوّر واجهات أمامية في بني سويف، مصر. يبني واجهات سريعة ومتجاوبة للويب.",
     },
     nav: {
       logoWord: "الواجهات الأمامية",
@@ -198,7 +207,7 @@ export const content = {
       contact: "تواصل",
       cta: "لنتحدث",
       menuAria: "القائمة",
-      switchLabel: "English",
+      switchLabel: "EN",
       switchAria: "التبديل إلى الإنجليزية",
       themeToLight: "التبديل إلى الوضع الفاتح",
       themeToDark: "التبديل إلى الوضع الداكن",
@@ -214,6 +223,15 @@ export const content = {
       portraitAlt: "ياسر سعيد",
     },
     ticker: ["تصميم متجاوب", "كود نظيف", "تجربة المستخدم", "React"],
+    // نفس بطاقة الكود: الصياغة البرمجية تبقى كما هي، وتُترجم النصوص التي بين علامتي التنصيص.
+    code: {
+      label: "ياسر / واجهات أمامية",
+      file: "yasser.jsx",
+      name: '"ياسر سعيد"',
+      role: '"مطوّر واجهات أمامية"',
+      detail: '"مهم"',
+    },
+    skills: ["HTML5", "CSS3", "JavaScript (ES6+)", "React", "React Router", "Vite", "LocalStorage", "React Context", "Bootstrap 5", "Git & GitHub", "تصميم متجاوب", "تنفيذ واجهات المستخدم"],
     work: {
       eyebrow: "أعمال مختارة",
       title: "أعمال تستحق",
@@ -224,7 +242,7 @@ export const content = {
     },
     projects: [
       {
-        type: "React / Front-end",
+        type: "React / واجهات أمامية",
         description:
           "متجر مبني بالكامل بـ React: يتصفح الزائر ويبحث ويصفّي ويحفظ المفضلة ويكمل الشراء، مع سلة محفوظة في المتصفح. بلا خادم.",
       },
@@ -283,12 +301,12 @@ export const content = {
       },
       items: [
         {
-          title: "Beni Suef University",
+          title: "جامعة بني سويف",
           degree: "علوم الحاسب، كلية العلوم",
           date: "2025 — 2029",
         },
         {
-          title: "Digital Egypt Pioneers Initiative",
+          title: "مبادرة رواد مصر الرقمية",
           degree: "مسار مطوّر واجهات أمامية بـ React",
           date: "يوليو 2026 — ديسمبر 2026",
         },
@@ -310,7 +328,7 @@ export const content = {
           },
         },
         {
-          title: "Life Makers Clubs — Beni Suef University",
+          title: "أندية صناع الحياة — جامعة بني سويف",
           degree:
             "عمل تطوعي منذ أبريل 2026: ستة أشهر في اللجنة التقنية، ثم انتقلت إلى لجنة العلاقات العامة.",
           date: "أبريل 2026 — حتى الآن",
@@ -326,8 +344,8 @@ export const content = {
       label: "تواصل",
       whatsapp: "راسلني على واتساب",
       whatsappText: "مرحبًا ياسر، اطلعت على ملف أعمالك وأودّ مناقشة مشروع.",
-      githubAria: "ياسر سعيد على GitHub",
-      linkedinAria: "ياسر سعيد على LinkedIn",
+      githubAria: "ياسر سعيد على جيت هب",
+      linkedinAria: "ياسر سعيد على لينكد إن",
     },
     form: {
       eyebrow: "موجز المشروع",
@@ -348,7 +366,7 @@ export const content = {
       error: "حدث خطأ ولم تُرسل رسالتك. راسلني مباشرة على:",
     },
     footer: {
-      copy: "© 2026 ياسر سعيد · Yasser Said",
+      copy: "© 2026 ياسر سعيد",
       built: "مبني بـ React",
       place: "بني سويف، مصر",
     },
