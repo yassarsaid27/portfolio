@@ -58,10 +58,3 @@ export function structuredData(lang) {
   return graph(pageUrl, pageName, lang);
 }
 
-// The links page is about the same person, so it carries the same Person @id: the two pages point at
-// one entity rather than two.
-export function structuredDataLinks(lang) {
-  const pageUrl = lang === "ar" ? `${SITE}/ar/links/` : `${SITE}/links/`;
-  const pageName = lang === "ar" ? "ياسر سعيد — كل روابطي" : "Yasser Said — All my links";
-  return graph(pageUrl, pageName, lang);
-}

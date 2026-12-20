@@ -10,6 +10,8 @@ import { Analytics } from "@vercel/analytics/react";
 import CertificateDialog from "./CertificateDialog.jsx";
 
 const FORM_ENDPOINT = "https://formspree.io/f/mqpbpobq";
+// His accounts page is its own site now, deployed from its own repository.
+const ACCOUNTS_SITE = "https://yassersaid-accounts.vercel.app/";
 import "./photo.css";
 import portrait from "./assets/yasser-cutout.png";
 import novaShot from "./assets/project-nova.jpg";
@@ -114,6 +116,8 @@ export default function App({ forcedLang }) {
         <button className="logo" onClick={() => scrollTo("top")} aria-label={t.nav.topAria}><span>YS</span><i> / </i><b>{t.nav.logoWord}</b></button>
         <div className={`nav-links ${menuOpen ? "open" : ""}`}>
           {["work", "services", "about", "education", "contact"].map((item) => <button key={item} onClick={() => scrollTo(item)}>{t.nav[item]}</button>)}
+          {/* His accounts page lives on its own address now, so this is a real link out, not a section. */}
+          <a href={ACCOUNTS_SITE} target="_blank" rel="noreferrer">{t.nav.accounts}</a>
         </div>
         <button className="theme-toggle" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={theme === "dark" ? t.nav.themeToLight : t.nav.themeToDark}>{theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}</button>
         <button className="lang-toggle" onClick={() => setLang(lang === "en" ? "ar" : "en")} aria-label={t.nav.switchAria} lang={lang === "en" ? "ar" : "en"}>{t.nav.switchLabel}</button>

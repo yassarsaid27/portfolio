@@ -7,9 +7,7 @@ const page = (file) => fileURLToPath(new URL(file, import.meta.url));
 export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react()],
   base: process.env.SITE_BASE || "/",
-  // Two pages ship: the portfolio (index.html) and the links page (links.html).
+  // One page ships: the portfolio (index.html). The links page moved to its own site.
   // The SSR pass renders components only, so it takes no HTML inputs.
-  build: isSsrBuild
-    ? {}
-    : { rollupOptions: { input: { main: page("index.html"), links: page("links.html") } } },
+  build: isSsrBuild ? {} : { rollupOptions: { input: { main: page("index.html") } } },
 }));

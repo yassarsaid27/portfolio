@@ -1,0 +1,24 @@
+{
+  "redirects": [
+    {
+      "source": "/links",
+      "destination": "https://yassersaid-accounts.vercel.app/",
+      "permanent": true
+    },
+    {
+      "source": "/links/",
+      "destination": "https://yassersaid-accounts.vercel.app/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/links",
+      "destination": "https://yassersaid-accounts.vercel.app/ar/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/links/",
+      "destination": "https://yassersaid-accounts.vercel.app/ar/",
+      "permanent": true
+    }
+  ]
+}
