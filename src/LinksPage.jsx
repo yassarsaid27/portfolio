@@ -1,0 +1,69 @@
+// The links page: one column of account buttons, the same look as the portfolio, mobile first.
+// Every account comes from src/links-data.js, so adding one is a data edit, not a layout edit.
+import { useEffect } from "react";
+import { ArrowUpRight } from "lucide-react";
+import { Analytics } from "@vercel/analytics/react";
+import "./index.css";
+import "./links.css";
+import { accounts, linksCopy } from "./links-data.js";
+
+const SITE = "https://yassersaid.vercel.app";
+
+export default function LinksPage({ lang = "en" }) {
+  const t = linksCopy[lang];
+  const shown = accounts.filter((account) => account.url);
+  const otherLangUrl = lang === "ar" ? `${SITE}/links/` : `${SITE}/ar/links/`;
+
+  // Same theme choice as the portfolio: whatever the visitor picked there.
+  useEffect(() => {
+    try {
+      const stored = window.localStorage.getItem("ys-theme");
+      if (stored === "light" || stored === "dark") document.documentElement.dataset.theme = stored;
+    } catch (error) {
+      // storage unavailable: the page keeps the designed dark theme
+    }
+  }, []);
+
+  return (
+    <main className="links-shell">
+      <header className="links-top">
+        <a className="links-logo" href={lang === "ar" ? `${SITE}/ar/` : `${SITE}/`}>
+          <span>YS</span>
+          <i> / </i>
+          <b>{t.brand}</b>
+        </a>
+        <a className="links-lang" href={otherLangUrl} aria-label={t.langAria} lang={lang === "en" ? "ar" : "en"}>
+          {t.langLabel}
+        </a>
+      </header>
+
+      <section className="links-hero">
+        <p className="links-eyebrow"><span className="pulse" /> {t.eyebrow}</p>
+        <h1>{t.name}</h1>
+        <p className="links-role">{t.role}</p>
+      </section>
+
+      <ul className="links-list">
+        {shown.map((account) => (
+          <li key={account.id}>
+            <a className="link-row" href={account.url} target="_blank" rel="noreferrer">
+              <span className="link-mark" aria-hidden="true">{account.mark}</span>
+              <span className="link-body">
+                <span className="link-label">{account.label[lang]}</span>
+                {account.handle ? <span className="link-handle">{account.handle}</span> : null}
+              </span>
+              <ArrowUpRight className="link-arrow" size={18} aria-hidden="true" />
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <footer className="links-foot">
+        <a href={lang === "ar" ? `${SITE}/ar/` : `${SITE}/`}>{t.backToSite}</a>
+        <span>{t.footerNote}</span>
+      </footer>
+
+      <Analytics />
+    </main>
+  );
+}
