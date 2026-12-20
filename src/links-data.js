@@ -45,8 +45,13 @@ export const accounts = [
     handle: "yassersaid2007",
     url: "https://www.instagram.com/yassersaid2007/",
   },
-  // TikTok is still coming from him; leave it here with no url so it stays hidden until it arrives.
-  { id: "tiktok", label: { en: "TikTok", ar: "TikTok" }, mark: "TT", handle: null, url: null },
+  {
+    id: "tiktok",
+    label: { en: "TikTok", ar: "TikTok" },
+    mark: "TT",
+    handle: "@yassersaid344",
+    url: "https://www.tiktok.com/@yassersaid344",
+  },
   // Email is his call too: url "mailto:yassarsaid27@gmail.com" turns it on.
   { id: "email", label: { en: "Email", ar: "البريد الإلكتروني" }, mark: "@", handle: null, url: null },
 ];
