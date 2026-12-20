@@ -3,7 +3,7 @@
 // Bilingual: every string comes from src/content.js; the language switch swaps the whole page and flips the document to RTL for Arabic.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ArrowUpRight, Award, Check, Code2, Github, Linkedin, Mail, Send, MessageCircle, GraduationCap, BookOpen, Heart, Sun, Moon } from "lucide-react";
+import { ArrowUpRight, Award, Check, Code2, Github, Linkedin, Mail, Send, MessageCircle, GraduationCap, BookOpen, Heart, Sun, Moon, Languages } from "lucide-react";
 import "./index.css";
 import "./certificates.css";
 import { Analytics } from "@vercel/analytics/react";
@@ -160,8 +160,15 @@ export default function App({ forcedLang }) {
               <a href={ACCOUNTS_SITE} target="_blank" rel="noreferrer">{t.nav.accounts} <ArrowUpRight size={14} /></a>
             </div>
             <div className="menu-foot">
-              <button className="theme-toggle" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={theme === "dark" ? t.nav.themeToLight : t.nav.themeToDark}>{theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}</button>
-              <button className="lang-toggle" onClick={() => setLang(lang === "en" ? "ar" : "en")} aria-label={t.nav.switchAria} lang={lang === "en" ? "ar" : "en"}>{t.nav.switchLabel}</button>
+              <button className="menu-control" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={theme === "dark" ? t.nav.themeToLight : t.nav.themeToDark}>
+                {theme === "dark" ? <Sun size={14} /> : <Moon size={14} />}
+                <span>{t.nav.themeLabel}</span>
+              </button>
+              <button className="menu-control" onClick={() => setLang(lang === "en" ? "ar" : "en")} aria-label={t.nav.switchAria} lang={lang === "en" ? "ar" : "en"}>
+                <Languages size={14} />
+                <span>{t.nav.langLabel}</span>
+                <b>{t.nav.switchLabel}</b>
+              </button>
             </div>
             <button className="button button-primary menu-cta" onClick={() => scrollTo("contact")}>{t.nav.cta} <ArrowUpRight size={16} /></button>
           </div>
