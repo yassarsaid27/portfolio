@@ -1,13 +1,8 @@
 // Icon paths, one entry per account, drawn in the current text colour.
 // The brand glyphs come from Simple Icons (CC0); the handset and envelope from Material Icons
-// (Apache 2.0), all on a 24x24 grid. "portfolio" is his own mark: the two paths are lifted straight
-// out of public/favicon.svg, so the row shows the icon his site actually ships. Its own coordinates
-// are a 64x64 canvas with the letters off to one side, so it carries a tighter viewBox.
+// (Apache 2.0), all on a 24x24 grid. The portfolio row has no glyph here: it shows his own initials,
+// set as type in the page's mono face, so they stay crisp at 38px.
 export const iconPaths = {
-  portfolio: [
-    "M492 0V586L0 1440H318L630 898L942 1440H1260L768 586V0Z",
-    "M684 -30Q524 -30 395.5 26.5Q267 83 184.5 188.5Q102 294 80 440L364 482Q394 358 488.0 291.0Q582 224 702 224Q769 224 832.0 245.0Q895 266 935.5 307.0Q976 348 976 408Q976 430 969.5 450.5Q963 471 948.0 489.0Q933 507 905.5 523.0Q878 539 836 552L462 662Q420 674 364.5 696.0Q309 718 257.0 759.0Q205 800 170.5 867.5Q136 935 136 1038Q136 1183 209.0 1279.0Q282 1375 404.0 1422.0Q526 1469 674 1468Q823 1466 940.0 1417.0Q1057 1368 1136.0 1274.5Q1215 1181 1250 1046L956 996Q940 1066 897.0 1114.0Q854 1162 794.5 1187.0Q735 1212 670 1214Q606 1216 549.5 1196.5Q493 1177 457.5 1140.0Q422 1103 422 1052Q422 1005 451.0 975.5Q480 946 524.0 928.0Q568 910 614 898L864 830Q920 815 988.0 790.5Q1056 766 1118.5 722.5Q1181 679 1221.5 608.0Q1262 537 1262 428Q1262 312 1213.5 225.5Q1165 139 1083.0 82.5Q1001 26 897.5 -2.0Q794 -30 684 -30Z",
-  ],
   github: [
     "M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12",
   ],
@@ -40,8 +35,3 @@ export const iconPaths = {
   ],
 };
 
-// The portfolio mark's two paths are in the favicon's own coordinate system (a 64x64 canvas scaled
-// and flipped by 0.019592 and shifted), so they are drawn through that same transform.
-export const iconTransform = {
-  portfolio: "matrix(0.019592 0 0 -0.019592 7 46.087)",
-};

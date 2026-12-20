@@ -6,7 +6,7 @@ import { Analytics } from "@vercel/analytics/react";
 import "./index.css";
 import "./links.css";
 import { accounts, linksCopy } from "./links-data.js";
-import { iconPaths, iconTransform } from "./link-icons.js";
+import { iconPaths } from "./link-icons.js";
 // The same file the portfolio hero serves, imported rather than copied, so both pages show one photo.
 import portrait from "./assets/yasser-cutout.png";
 
@@ -57,16 +57,10 @@ export default function LinksPage({ lang = "en" }) {
             >
               <span className="link-mark" aria-hidden="true" data-icon={account.icon}>
                 {account.icon === "portfolio" ? (
-                  // His own site mark, exactly as public/favicon.svg draws it: the rounded plate with
-                  // the letters knocked out, so it still reads as one colour at this size.
-                  <svg viewBox="0 0 64 64" focusable="false" aria-hidden="true">
-                    <rect width="64" height="64" rx="14" fill="currentColor" />
-                    <g fill="var(--panel)" transform={iconTransform.portfolio}>
-                      {iconPaths.portfolio.map((d) => (
-                        <path key={d.slice(0, 24)} d={d} />
-                      ))}
-                    </g>
-                  </svg>
+                  // His own mark: the initials, set in the same mono face as the "YS / LINKS" logo at
+                  // the top of the page. The favicon's letterforms are kerned for a 64px plate and
+                  // merge into one shape at this size, so the mark is type, not those paths.
+                  <span className="link-mark-text">YS</span>
                 ) : (
                   <svg viewBox="0 0 24 24" fill="currentColor" focusable="false" aria-hidden="true">
                     {iconPaths[account.icon].map((d) => (

@@ -32,9 +32,9 @@
 /* A solid disc or square carries more ink than an outline at the same box size. */
 .link-mark[data-icon="linkedin"] svg,.link-mark[data-icon="telegram"] svg,.link-mark[data-icon="facebook"] svg{width:17px;height:17px}
 .link-mark[data-icon="call"] svg,.link-mark[data-icon="globe"] svg,.link-mark[data-icon="email"] svg{width:21px;height:21px}
-/* His own site mark is a filled plate, so it is drawn a little smaller than the outline glyphs to
-   sit at the same weight. */
-.link-mark[data-icon="portfolio"] svg{width:20px;height:20px}
+/* His own mark is type, not a glyph: the initials in the same mono face as the logo, sized to sit
+   at the same optical weight as the brand icons beside it. */
+.link-mark-text{font:500 13px/1 "DM Mono",monospace;letter-spacing:.02em}
 .link-body{display:flex;flex-direction:column;gap:3px;min-width:0}
 .link-label{font-size:15px;font-weight:700;letter-spacing:-.01em}
 .link-handle{font:11px "DM Mono";color:#8d938e;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
