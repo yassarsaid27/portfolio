@@ -6,9 +6,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { SITE, structuredData } from "./schema.mjs";
 
 const DIST = path.resolve("dist");
-const SITE = "https://yassersaid.vercel.app";
 const SSR_ENTRY = path.resolve(".ssr/entry-server.js");
 
 const { render, meta } = await import(pathToFileURL(SSR_ENTRY).href);
@@ -20,8 +20,8 @@ const template = fs.readFileSync(path.join(DIST, "index.html"), "utf8");
 const absolutes = template.replaceAll('="./', `="${BASE}`);
 
 const pages = [
-  { lang: "en", dir: "ltr", file: "index.html", url: `${SITE}/`, ogLocale: "en_US", ogAlt: "ar_EG" },
-  { lang: "ar", dir: "rtl", file: "ar/index.html", url: `${SITE}/ar/`, ogLocale: "ar_EG", ogAlt: "en_US" },
+  { lang: "en", dir: "ltr", file: "index.html", url: `${SITE}/`, ogLocale: "en_US", ogAlt: "ar_EG", ogImageAlt: "Yasser Said, frontend developer in Beni Suef: websites that move business forward." },
+  { lang: "ar", dir: "rtl", file: "ar/index.html", url: `${SITE}/ar/`, ogLocale: "ar_EG", ogAlt: "en_US", ogImageAlt: "ياسر سعيد، مطوّر واجهات أمامية في بني سويف: مواقع تدفع أعمالك إلى الأمام." },
 ];
 
 const swap = (html, pattern, replacement) => {
@@ -43,8 +43,15 @@ for (const page of pages) {
     .replace(/<meta property="og:locale:alternate" content="[^"]*"/, `<meta property="og:locale:alternate" content="${page.ogAlt}"`)
     .replace(/<meta name="twitter:title" content="[^"]*"/, `<meta name="twitter:title" content="${title}"`)
     .replace(/<meta name="twitter:description" content="[^"]*"/, `<meta name="twitter:description" content="${description}"`)
-    .replace('"inLanguage": "en"', `"inLanguage": "${page.lang}"`)
-    .replace('"mainEntityOfPage": { "@type": "WebPage", "@id": "https://yassersaid.vercel.app/" }', `"mainEntityOfPage": { "@type": "WebPage", "@id": "${page.url}" }`);
+    .replace(/<meta property="og:image:alt" content="[^"]*"/, `<meta property="og:image:alt" content="${page.ogImageAlt}"`)
+    .replace(/<meta name="twitter:image:alt" content="[^"]*"/, `<meta name="twitter:image:alt" content="${page.ogImageAlt}"`);
+
+  // One structured-data graph per page, from scripts/schema.mjs, replacing the template's copy.
+  html = swap(
+    html,
+    /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
+    `<script type="application/ld+json">\n${JSON.stringify(structuredData(page.lang), null, 2).replace(/\n/g, "\n    ")}\n    </script>`,
+  );
 
   // One canonical + one clean hreflang set per page, replacing whatever the template carried.
   html = html.replace(/\s*<link rel="alternate" hreflang="[^"]*" href="[^"]*" \/>/g, "");
