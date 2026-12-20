@@ -6,7 +6,7 @@ export const accounts = [
   {
     id: "portfolio",
     label: { en: "Portfolio", ar: "ملف الأعمال" },
-    icon: "globe",
+    icon: "portfolio",
     handle: "yassersaid.vercel.app",
     url: "https://yassersaid.vercel.app/",
   },

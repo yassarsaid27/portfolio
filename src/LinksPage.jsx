@@ -6,7 +6,7 @@ import { Analytics } from "@vercel/analytics/react";
 import "./index.css";
 import "./links.css";
 import { accounts, linksCopy } from "./links-data.js";
-import { iconPaths } from "./link-icons.js";
+import { iconPaths, iconTransform } from "./link-icons.js";
 // The same file the portfolio hero serves, imported rather than copied, so both pages show one photo.
 import portrait from "./assets/yasser-cutout.png";
 
@@ -57,11 +57,24 @@ export default function LinksPage({ lang = "en" }) {
               {...(account.url.startsWith("tel:") ? {} : { target: "_blank", rel: "noreferrer" })}
             >
               <span className="link-mark" aria-hidden="true" data-icon={account.icon}>
-                <svg viewBox="0 0 24 24" fill="currentColor" focusable="false" aria-hidden="true">
-                  {iconPaths[account.icon].map((d) => (
-                    <path key={d.slice(0, 24)} d={d} />
-                  ))}
-                </svg>
+                {account.icon === "portfolio" ? (
+                  // His own site mark, exactly as public/favicon.svg draws it: the rounded plate with
+                  // the letters knocked out, so it still reads as one colour at this size.
+                  <svg viewBox="0 0 64 64" focusable="false" aria-hidden="true">
+                    <rect width="64" height="64" rx="14" fill="currentColor" />
+                    <g fill="var(--panel)" transform={iconTransform.portfolio}>
+                      {iconPaths.portfolio.map((d) => (
+                        <path key={d.slice(0, 24)} d={d} />
+                      ))}
+                    </g>
+                  </svg>
+                ) : (
+                  <svg viewBox="0 0 24 24" fill="currentColor" focusable="false" aria-hidden="true">
+                    {iconPaths[account.icon].map((d) => (
+                      <path key={d.slice(0, 24)} d={d} />
+                    ))}
+                  </svg>
+                )}
               </span>
               <span className="link-body">
                 <span className="link-label">{account.label[lang]}</span>
