@@ -44,7 +44,6 @@ export default function LinksPage({ lang = "en" }) {
         <span className="links-photo"><img src={portrait} alt={t.photoAlt} /></span>
         <p className="links-eyebrow"><span className="pulse" /> {t.eyebrow}</p>
         <h1>{t.name}</h1>
-        <p className="links-alias">{t.alias}</p>
         <p className="links-role">{t.role}</p>
       </section>
 
